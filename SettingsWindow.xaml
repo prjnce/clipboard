@@ -1,0 +1,136 @@
+<Window x:Class="ClipboardHistory.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        Width="620"
+        Height="620"
+        MinWidth="560"
+        MinHeight="560"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Icon="Images/icon.png">
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button x:Name="SaveButton" Content="Save" Click="SaveButton_Click" />
+      <Button x:Name="CancelButton" Content="Cancel" Click="CancelButton_Click" />
+    </StackPanel>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="190" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" x:Name="SettingsTitleText" Text="Settings" FontSize="20" FontWeight="SemiBold" Margin="4,0,4,16" />
+
+        <TextBlock Grid.Row="1" x:Name="LanguageLabel" Text="Language" VerticalAlignment="Center" Margin="4" />
+        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged">
+          <ComboBoxItem Content="Tiếng Việt" Tag="vi" />
+          <ComboBoxItem Content="English" Tag="en" />
+          <ComboBoxItem Content="日本語" Tag="ja" />
+        </ComboBox>
+
+        <TextBlock Grid.Row="2" x:Name="HotkeyLabel" Text="Hotkey mo history" VerticalAlignment="Center" Margin="4" />
+        <Grid Grid.Row="2" Grid.Column="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBox Grid.Column="0"
+                   x:Name="HotkeyBox"
+                   IsReadOnly="True"
+                   GotKeyboardFocus="HotkeyBox_GotKeyboardFocus"
+                   LostKeyboardFocus="HotkeyBox_LostKeyboardFocus"
+                   PreviewKeyDown="HotkeyBox_PreviewKeyDown"
+                   PreviewTextInput="HotkeyBox_PreviewTextInput"
+                   DataObject.Pasting="HotkeyBox_Pasting"
+                   ToolTip="Focus vao o nay roi bam to hop phim de mo danh sach clipboard history." />
+          <Button Grid.Column="1"
+                  x:Name="ResetHotkeyButton"
+                  Content="Reset hotkey"
+                  Click="ResetHotkeyButton_Click" />
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="RetentionLabel" Text="Retention limit" VerticalAlignment="Center" Margin="4" />
+        <TextBox Grid.Row="3"
+                 Grid.Column="1"
+                 x:Name="RetentionBox"
+                 PreviewTextInput="NumberBox_PreviewTextInput"
+                 PreviewKeyDown="NumberBox_PreviewKeyDown"
+                 TextChanged="NumberBox_TextChanged"
+                 DataObject.Pasting="NumberBox_Pasting" />
+
+        <TextBlock Grid.Row="4" x:Name="AutoDeleteLabel" Text="Auto delete days" VerticalAlignment="Center" Margin="4" />
+        <TextBox Grid.Row="4"
+                 Grid.Column="1"
+                 x:Name="AutoDeleteDaysBox"
+                 ToolTip="0 = tat auto delete theo ngay. Pinned item khong bi xoa tu dong."
+                 PreviewTextInput="NumberBox_PreviewTextInput"
+                 PreviewKeyDown="NumberBox_PreviewKeyDown"
+                 TextChanged="NumberBox_TextChanged"
+                 DataObject.Pasting="NumberBox_Pasting" />
+
+        <TextBlock Grid.Row="5" x:Name="PasteModeLabel" Text="Paste mode" VerticalAlignment="Center" Margin="4" />
+        <ComboBox Grid.Row="5" Grid.Column="1" x:Name="PasteModeBox">
+          <ComboBoxItem x:Name="CopyAndPasteItem" Content="Copy + auto paste" Tag="CopyAndPaste" />
+          <ComboBoxItem x:Name="CopyOnlyItem" Content="Copy only" Tag="CopyOnly" />
+        </ComboBox>
+
+        <CheckBox Grid.Row="6" Grid.Column="1" x:Name="StartWithWindowsBox" Content="Start with Windows" Margin="4,10,4,4" />
+        <CheckBox Grid.Row="7" Grid.Column="1" x:Name="CapturePausedBox" Content="Pause capture" Margin="4,10,4,4" />
+        <CheckBox Grid.Row="8" Grid.Column="1" x:Name="SkipSensitiveBox" Content="Skip sensitive-looking clipboard text" Margin="4,10,4,4" />
+        <Grid Grid.Row="9" Grid.Column="1" Margin="4,10,4,4">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <CheckBox Grid.Column="0"
+                    x:Name="EnableLoggingBox"
+                    Content="Enable debug logging"
+                    VerticalAlignment="Center" />
+          <TextBox Grid.Column="1"
+                   x:Name="LogPathBox"
+                   Margin="12,0,0,0"
+                   Padding="6,3"
+                   IsReadOnly="True"
+                   VerticalContentAlignment="Center"
+                   TextWrapping="NoWrap"
+                   ToolTip="Debug log path" />
+        </Grid>
+
+        <TextBlock Grid.Row="10" x:Name="ExcludeProcessesLabel" Text="Exclude processes" VerticalAlignment="Top" Margin="4,10,4,4" />
+        <TextBox Grid.Row="10"
+                 Grid.Column="1"
+                 x:Name="ExcludedProcessesBox"
+                 Height="68"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 ToolTip="Ten process cach nhau bang dau phay hoac xuong dong. Vi du: 1Password, KeePass, chrome" />
+
+        <TextBlock Grid.Row="11" x:Name="ExcludeTitlesLabel" Text="Exclude window titles" VerticalAlignment="Top" Margin="4,10,4,4" />
+        <TextBox Grid.Row="11"
+                 Grid.Column="1"
+                 x:Name="ExcludedWindowTitlesBox"
+                 Height="68"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 ToolTip="Tu khoa trong title cua window can bo qua. Vi du: Private, Password, Secret" />
+      </Grid>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

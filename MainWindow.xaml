@@ -1,0 +1,198 @@
+<Window x:Class="ClipboardHistory.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:ClipboardHistory.Converters"
+        Title="Clipboard History"
+        Width="860"
+        Height="620"
+        MinWidth="640"
+        MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Icon="Images/icon.png"
+        ShowInTaskbar="False">
+  <Window.Resources>
+    <converters:ImageBytesToSourceConverter x:Key="ImageBytesToSource" />
+    <converters:KindToTextConverter x:Key="KindToText" />
+    <converters:TitleDisplayConverter x:Key="TitleDisplay" />
+    <converters:PinnedToBrushConverter x:Key="PinnedToBrush" />
+    <converters:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+  </Window.Resources>
+
+  <DockPanel Background="#F5F6F8">
+    <Border DockPanel.Dock="Top" Background="#FFFFFF" BorderBrush="#D9DDE3" BorderThickness="0,0,0,1" Padding="12">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Grid.ColumnSpan="4"
+                   x:Name="HelpText"
+                   Foreground="#536171"
+                   Margin="4,0,4,8"
+                   Text="Copy binh thuong de luu history. Hotkey mo list. Enter/double click de paste. Phim 1-9 paste nhanh item tuong ung." />
+
+        <TextBox x:Name="SearchBox"
+                 Grid.Row="1"
+                 Grid.Column="0"
+                 MinWidth="220"
+                 VerticalContentAlignment="Center"
+                 TextChanged="SearchBox_TextChanged"
+                 ToolTip="Search title/content" />
+        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="KindFilterBox" Width="110" SelectionChanged="Filter_Changed">
+          <ComboBoxItem Content="All" Tag="All" IsSelected="True" />
+          <ComboBoxItem Content="Text" Tag="Text" />
+          <ComboBoxItem Content="HTML" Tag="Html" />
+          <ComboBoxItem Content="Image" Tag="Image" />
+        </ComboBox>
+        <CheckBox Grid.Row="1" Grid.Column="2" x:Name="PinnedOnlyBox" Content="Pinned" VerticalAlignment="Center" Margin="8,0" Checked="Filter_Changed" Unchecked="Filter_Changed" />
+        <Button Grid.Row="1" Grid.Column="3" x:Name="ExportButton" Content="Export" Click="ExportButton_Click" />
+        <Button Grid.Row="1" Grid.Column="4" x:Name="ImportButton" Content="Import" Click="ImportButton_Click" />
+        <Button Grid.Row="1" Grid.Column="5" x:Name="ClearButton" Content="Clear" Click="ClearButton_Click" />
+        <Button Grid.Row="1" Grid.Column="6" x:Name="SettingsButton" Content="Settings" Click="SettingsButton_Click" />
+      </Grid>
+    </Border>
+
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <ListBox x:Name="HistoryList"
+               Grid.Row="0"
+               ItemsSource="{Binding Items}"
+               Margin="12"
+               BorderBrush="#CCD2DA"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+               HorizontalContentAlignment="Stretch"
+               SelectionChanged="HistoryList_SelectionChanged"
+               MouseDoubleClick="HistoryList_MouseDoubleClick"
+               KeyDown="HistoryList_KeyDown">
+        <ListBox.ContextMenu>
+          <ContextMenu>
+            <MenuItem x:Name="RenameTitleMenuItem" Header="Rename title" InputGestureText="Alt+R" Click="RenameTitleMenu_Click" />
+            <MenuItem x:Name="PinMenuItem" Header="Pin/Unpin" InputGestureText="Alt+P / Alt+U" Click="PinMenu_Click" />
+            <MenuItem x:Name="DetailMenuItem" Header="Detail" InputGestureText="Alt+D" Click="DetailMenu_Click" />
+            <MenuItem x:Name="DeleteMenuItem" Header="Delete" Click="DeleteMenu_Click" />
+          </ContextMenu>
+        </ListBox.ContextMenu>
+        <ListBox.Template>
+          <ControlTemplate TargetType="{x:Type ListBox}">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+              <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Auto"
+                            CanContentScroll="True">
+                <ItemsPresenter />
+              </ScrollViewer>
+            </Border>
+          </ControlTemplate>
+        </ListBox.Template>
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+          </Style>
+        </ListBox.ItemContainerStyle>
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border Padding="10"
+                    BorderBrush="#E1E5EA"
+                    BorderThickness="0,0,0,1"
+                    HorizontalAlignment="Stretch"
+                    Background="{Binding IsPinned, Converter={StaticResource PinnedToBrush}}">
+              <Grid HorizontalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="34" />
+                  <ColumnDefinition Width="96" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.RowSpan="3"
+                           Grid.Column="0"
+                           Text="{Binding DisplayIndex}"
+                           Foreground="#697484"
+                           VerticalAlignment="Top"
+                           Margin="0,2,8,0" />
+
+                <Border Grid.RowSpan="3"
+                        Grid.Column="1"
+                        Width="82"
+                        Height="58"
+                        Background="#EEF1F5"
+                        BorderBrush="#D3D9E1"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        HorizontalAlignment="Left">
+                  <Grid>
+                    <TextBlock Text="{Binding Kind, Converter={StaticResource KindToText}}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#606B78"
+                               FontWeight="SemiBold" />
+                    <Image Source="{Binding ImageBytes, Converter={StaticResource ImageBytesToSource}}"
+                           Stretch="UniformToFill" />
+                  </Grid>
+                </Border>
+
+                <TextBlock Grid.Column="2"
+                           Text="{Binding Title, Converter={StaticResource TitleDisplay}}"
+                           FontWeight="SemiBold"
+                           Foreground="#1D2733"
+                           TextWrapping="NoWrap"
+                           TextTrimming="CharacterEllipsis" />
+                <Image Grid.Column="3"
+                       Source="Images/pin.png"
+                       Width="16"
+                       Height="16"
+                       Margin="8,0,0,0"
+                       Stretch="Uniform"
+                       VerticalAlignment="Top"
+                       Visibility="{Binding IsPinned, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Grid.Row="1"
+                           Grid.Column="2"
+                           Text="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}"
+                           Foreground="#697484"
+                           FontSize="12"
+                           TextWrapping="NoWrap"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Row="2"
+                           Grid.Column="2"
+                           Text="{Binding PreviewText}"
+                           TextWrapping="NoWrap"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="#344054"
+                           Margin="0,5,0,0" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <TextBlock Grid.Row="1"
+                 x:Name="StatusText"
+                 Padding="14,8"
+                 Foreground="#596575"
+                 Background="#FFFFFF"
+                 Text="Enter/double click: paste. 1-9: quick paste. Esc: hide." />
+    </Grid>
+  </DockPanel>
+</Window>
