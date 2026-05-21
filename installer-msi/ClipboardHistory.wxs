@@ -1,0 +1,53 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Clipboard History"
+    Manufacturer="Home Alone"
+    Version="1.0.0"
+    UpgradeCode="42faf4cb-9890-4ad8-96fd-bfb7d2cf493f"
+    Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Clipboard History is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="Images\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+
+    <StandardDirectory Id="ProgramFilesFolder">
+      <Directory Id="INSTALLFOLDER" Name="Clipboard History">
+        <Component Id="MainExecutable">
+          <File
+            Id="ClipboardHistoryExe"
+            Source="publish\win-x64\ClipboardHistory.exe"
+            KeyPath="yes" />
+          <Shortcut
+            Id="ApplicationStartMenuShortcut"
+            Directory="ApplicationProgramsFolder"
+            Name="Clipboard History"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="AppIcon.ico"
+            Advertise="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Clipboard History">
+        <Component Id="ApplicationProgramsFolderCleanup">
+          <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+          <RegistryValue
+            Root="HKCU"
+            Key="Software\ClipboardHistory"
+            Name="StartMenuFolderCreated"
+            Type="integer"
+            Value="1"
+            KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Clipboard History" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="ApplicationProgramsFolderCleanup" />
+    </Feature>
+  </Package>
+</Wix>

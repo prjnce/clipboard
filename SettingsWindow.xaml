@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Settings"
         Width="620"
-        Height="620"
+        Height="630"
         MinWidth="560"
-        MinHeight="560"
+        MinHeight="570"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
         Icon="Images/icon.png">
@@ -59,7 +59,7 @@
                    PreviewKeyDown="HotkeyBox_PreviewKeyDown"
                    PreviewTextInput="HotkeyBox_PreviewTextInput"
                    DataObject.Pasting="HotkeyBox_Pasting"
-                   ToolTip="Focus vao o nay roi bam to hop phim de mo danh sach clipboard history." />
+                   ToolTip="Focus vào ô này rồi bấm tổ hợp phím để mở danh sách clipboard history." />
           <Button Grid.Column="1"
                   x:Name="ResetHotkeyButton"
                   Content="Reset hotkey"
@@ -79,7 +79,7 @@
         <TextBox Grid.Row="4"
                  Grid.Column="1"
                  x:Name="AutoDeleteDaysBox"
-                 ToolTip="0 = tat auto delete theo ngay. Pinned item khong bi xoa tu dong."
+                 ToolTip="0 = tắt auto delete theo ngày. Pinned item không bị xóa tự động."
                  PreviewTextInput="NumberBox_PreviewTextInput"
                  PreviewKeyDown="NumberBox_PreviewKeyDown"
                  TextChanged="NumberBox_TextChanged"
@@ -120,7 +120,7 @@
                  Height="68"
                  AcceptsReturn="True"
                  TextWrapping="Wrap"
-                 ToolTip="Ten process cach nhau bang dau phay hoac xuong dong. Vi du: 1Password, KeePass, chrome" />
+                 ToolTip="Tên process cách nhau bằng dấu phẩy hoặc xuống dòng. Ví dụ: 1Password, KeePass, chrome" />
 
         <TextBlock Grid.Row="11" x:Name="ExcludeTitlesLabel" Text="Exclude window titles" VerticalAlignment="Top" Margin="4,10,4,4" />
         <TextBox Grid.Row="11"
@@ -129,7 +129,7 @@
                  Height="68"
                  AcceptsReturn="True"
                  TextWrapping="Wrap"
-                 ToolTip="Tu khoa trong title cua window can bo qua. Vi du: Private, Password, Secret" />
+                 ToolTip="Từ khóa trong title của window cần bỏ qua. Ví dụ: Private, Password, Secret" />
       </Grid>
     </ScrollViewer>
   </DockPanel>
